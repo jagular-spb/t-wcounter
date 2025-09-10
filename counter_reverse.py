@@ -1,27 +1,27 @@
-def counter(check_string):
-    count = {}
-    for s in check_string:
-        if s in count:
-            count[s] += 1
-        else:
-            count[s] = 1
-    return count
 
 alfabet = "abcdefghijklmnopqrstuvwxyz"
 
 def countReverseWords(input_string):
-    alfabet_counted = counter(alfabet)
-    countedReversedWords = ""
+    rdict = dict([ (x[1],x[0]) for x in enumerate(alfabet) ])
     input_string_splitted = input_string.split(',')
+    resulting_list = []
     for current_part in input_string_splitted:
-        current_part_counted = counter(current_part)
-        for symbol in current_part_counted.keys():
-            symbol_index = current_part_counted.get(symbol)
+        reversed_part = ""
+        for symbol in current_part:
+            symbol_index = rdict[symbol]+1
+            reversed_symbol = alfabet[-symbol_index]
+            reversed_part +=f"{reversed_symbol}"
+        resulting_list.append(f"{reversed_part}")
+    resulting_string_dict_counted = dict((x,resulting_list.count(x)) for x in set(resulting_list))
 
-    input_string_counted = counter(input_string)
+    result =""
+    for s in list(dict.fromkeys(resulting_list)):
+        result += f"{s} {resulting_string_dict_counted[s]}\n"
+
+    countedReversedWords = result
 
     return countedReversedWords
 
-
 string = input()
+# string = "mama,papa,mama,olololo"
 print(countReverseWords(string))
